@@ -49,7 +49,7 @@ OPENAI_VISION_MODEL=gpt-4o-mini
 
 ```bash
 # Запуск сервера
-python -m uvicorn backend.main:app --reload --host 0.0.0.0 --port 8000
+uv run uvicorn backend.main:app --reload --host 0.0.0.0 --port 8000
 ```
 
 Приложение будет доступно по адресу: http://localhost:8000

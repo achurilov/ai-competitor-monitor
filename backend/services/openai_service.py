@@ -99,8 +99,9 @@ class OpenAIService:
                     {"role": "system", "content": system_prompt},
                     {"role": "user", "content": f"Проанализируй текст конкурента:\n\n{text}"}
                 ],
-                temperature=0.7,
-                max_tokens=2000
+                # gpt-6-luna не поддерживает параметр temperature
+                # temperature=0.7,
+                max_completion_tokens=2000
             )
             
             elapsed = time.time() - start_time
@@ -180,8 +181,9 @@ class OpenAIService:
                         ]
                     }
                 ],
-                temperature=0.7,
-                max_tokens=2000
+                # gpt-6-luna не поддерживает параметр temperature
+                # temperature=0.7,
+                max_completion_tokens=2000
             )
             
             elapsed = time.time() - start_time
@@ -320,8 +322,9 @@ class OpenAIService:
                         ]
                     }
                 ],
-                temperature=0.7,
-                max_tokens=3000
+                # gpt-6-luna не поддерживает параметр temperature
+                # temperature=0.7,
+                max_completion_tokens=3000
             )
             
             elapsed = time.time() - start_time
