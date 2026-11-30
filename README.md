@@ -2,7 +2,7 @@
 
 MVP приложение для анализа конкурентной среды с поддержкой мультимодальности (текст и изображения).
 
-![Python](https://img.shields.io/badge/Python-3.9+-blue.svg)
+![Python](https://img.shields.io/badge/Python-3.14+-blue.svg)
 ![FastAPI](https://img.shields.io/badge/FastAPI-0.104+-green.svg)
 ![OpenAI](https://img.shields.io/badge/OpenAI-GPT--4o-purple.svg)
 
@@ -22,17 +22,8 @@ MVP приложение для анализа конкурентной сред
 # Клонируйте репозиторий
 cd competitor-monitor
 
-# Создайте виртуальное окружение
-python -m venv venv
-
-# Активируйте окружение
-# Windows:
-venv\Scripts\activate
-# Linux/Mac:
-source venv/bin/activate
-
-# Установите зависимости
-pip install -r requirements.txt
+# Создайте виртуальное окружение и установите зависимости из uv.lock
+uv sync
 ```
 
 ### 2. Настройка переменных окружения
@@ -74,7 +65,8 @@ competitor-monitor/
 │   ├── index.html           # HTML страница
 │   ├── styles.css           # Стили
 │   └── app.js               # JavaScript логика
-├── requirements.txt         # Зависимости Python
+├── pyproject.toml           # Настройки проекта и зависимости Python
+├── uv.lock                  # Зафиксированные версии зависимостей
 ├── env.example.txt          # Пример .env файла
 ├── history.json             # Файл истории (создаётся автоматически)
 ├── README.md                # Этот файл
@@ -111,7 +103,7 @@ competitor-monitor/
 
 ## 🛠️ Технологии
 
-- **Backend**: FastAPI, Python 3.9+
+- **Backend**: FastAPI, Python 3.14+
 - **AI**: OpenAI GPT-4o-mini (или GPT-4.1)
 - **Frontend**: Vanilla JS, CSS3
 - **Парсинг**: BeautifulSoup4, httpx
@@ -127,11 +119,11 @@ competitor-monitor/
 
 ## ⚠️ Требования
 
-- Python 3.9+
+- Python 3.14+
+- uv
 - OpenAI API ключ с доступом к GPT-4o-mini или GPT-4.1
 - Интернет-соединение для работы AI и парсинга
 
 ## 📝 Лицензия
 
 MIT License
-
