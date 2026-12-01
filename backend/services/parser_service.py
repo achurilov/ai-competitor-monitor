@@ -111,19 +111,9 @@ class ParserService:
             except Exception as e:
                 logger.debug(f"  H1 не найден: {e}")
             
-            # Извлекаем первый абзац
-            first_paragraph = None
-            try:
-                paragraphs = driver.find_elements(By.TAG_NAME, 'p')
-                logger.debug(f"  Найдено абзацев: {len(paragraphs)}")
-                for i, p in enumerate(paragraphs):
-                    text = p.text.strip() if p.text else ""
-                    if len(text) > 50:
-                        first_paragraph = text[:500]
-                        logger.info(f"  📌 Первый абзац (p[{i}]): {first_paragraph[:60]}...")
-                        break
-            except Exception as e:
-                logger.debug(f"  Абзацы не найдены: {e}")
+            # Selenium возвращает видимый текст элементов без HTML-разметки.
+            page_text = driver.find_element(By.TAG_NAME, 'body').text.strip() or None
+            logger.info(f"  📌 Текст страницы: {len(page_text or '')} символов")
             
             # Делаем скриншот
             logger.info("  📸 Создание скриншота...")
@@ -137,7 +127,7 @@ class ParserService:
             logger.info(f"  ✅ ПАРСИНГ ЗАВЕРШЁН за {total_elapsed:.2f} сек")
             logger.info("=" * 50)
             
-            return title, h1, first_paragraph, screenshot_bytes, None
+            return title, h1, page_text, screenshot_bytes, None
             
         except TimeoutException:
             total_elapsed = time.time() - total_start

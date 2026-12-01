@@ -620,6 +620,13 @@ input[type="text"]::placeholder {
     padding-left: 12px;
 }
 
+.parsed-content .page-text {
+    max-height: 18rem;
+    overflow: auto;
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+}
+
 /* === History === */
 .history-list {
     display: flex;

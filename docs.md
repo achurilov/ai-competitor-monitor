@@ -161,7 +161,7 @@ curl -X POST "http://localhost:8000/parse_demo" \
     "url": "https://example.com",
     "title": "Example Domain",
     "h1": "Example Domain",
-    "first_paragraph": "This domain is for use in illustrative examples in documents.",
+    "page_text": "Example Domain\nThis domain is for use in illustrative examples in documents.\nMore information...",
     "analysis": {
       "strengths": ["..."],
       "weaknesses": ["..."],
@@ -265,7 +265,7 @@ curl -X GET "http://localhost:8000/health"
 Автоматически извлекаемые элементы:
 - `<title>` — заголовок страницы
 - `<h1>` — главный заголовок
-- Первый значимый `<p>` — первый абзац (минимум 50 символов)
+- `page_text` — полный видимый текст страницы без HTML-разметки с переносами строк
 
 **Особенности:**
 - Автоматическое добавление протокола `https://`

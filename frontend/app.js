@@ -92,6 +92,10 @@ const api = {
 };
 
 // === UI Functions ===
+function escapeHtml(text) {
+    return text.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
+}
+
 const ui = {
     showLoading() {
         state.isLoading = true;
@@ -169,7 +173,7 @@ const ui = {
                         </svg>
                         Резюме
                     </h3>
-                    <p>${analysis.summary}</p>
+                    <p>${escapeHtml(analysis.summary)}</p>
                 </div>
             ` : ''}
         `;
@@ -214,22 +218,20 @@ const ui = {
         `;
     },
     
-    renderParsedContent(data) {
-        const parsed = data;
-        
+    renderParsedContent(parsed) {
         return `
             <div class="parsed-content">
                 <div class="label">URL:</div>
-                <div class="value">${parsed.url}</div>
+                <div class="value">${escapeHtml(parsed.url)}</div>
                 
                 <div class="label">Title:</div>
-                <div class="value">${parsed.title || 'Не найден'}</div>
+                <div class="value">${escapeHtml(parsed.title || 'Не найден')}</div>
                 
                 <div class="label">H1:</div>
-                <div class="value">${parsed.h1 || 'Не найден'}</div>
+                <div class="value">${escapeHtml(parsed.h1 || 'Не найден')}</div>
                 
-                <div class="label">Первый абзац:</div>
-                <div class="value">${parsed.first_paragraph || 'Не найден'}</div>
+                <div class="label">Текст страницы:</div>
+                <div class="value page-text">${escapeHtml(parsed.page_text || 'Не найден')}</div>
             </div>
             
             ${parsed.analysis ? this.renderTextAnalysis(parsed.analysis) : ''}
@@ -258,10 +260,7 @@ const ui = {
                 </h3>
                 ${hasItems ? `
                     <ul>
-                        ${items.map(item => {
-                            const text = item.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
-                            return `<li>${text}</li>`;
-                        }).join('')}
+                        ${items.map(item => `<li>${escapeHtml(item)}</li>`).join('')}
                     </ul>
                 ` : `<p>${emptyMessage}</p>`}
             </div>

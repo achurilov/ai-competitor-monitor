@@ -240,21 +240,21 @@ class OpenAIService:
         self, 
         title: Optional[str], 
         h1: Optional[str], 
-        paragraph: Optional[str]
+        page_text: Optional[str]
     ) -> CompetitorAnalysis:
         """Анализ распарсенного контента сайта"""
         logger.info("📄 Анализ распарсенного контента")
         logger.info(f"  Title: {title[:50] if title else 'N/A'}...")
         logger.info(f"  H1: {h1[:50] if h1 else 'N/A'}...")
-        logger.info(f"  Абзац: {paragraph[:50] if paragraph else 'N/A'}...")
+        logger.info(f"  Текст страницы: {len(page_text or '')} символов")
         
         content_parts = []
         if title:
             content_parts.append(f"Заголовок страницы (title): {title}")
         if h1:
             content_parts.append(f"Главный заголовок (H1): {h1}")
-        if paragraph:
-            content_parts.append(f"Первый абзац: {paragraph}")
+        if page_text:
+            content_parts.append(f"Текст страницы:\n{page_text}")
         
         combined_text = "\n\n".join(content_parts)
         
@@ -272,9 +272,9 @@ class OpenAIService:
         url: str,
         title: Optional[str] = None,
         h1: Optional[str] = None,
-        first_paragraph: Optional[str] = None
+        page_text: Optional[str] = None
     ) -> CompetitorAnalysis:
-        """Комплексный анализ сайта конкурента по скриншоту"""
+        """Комплексный анализ сайта конкурента по скриншоту и тексту"""
         logger.info("=" * 50)
         logger.info("🌐 КОМПЛЕКСНЫЙ АНАЛИЗ САЙТА")
         logger.info(f"  URL: {url}")
@@ -289,13 +289,13 @@ class OpenAIService:
             context_parts.append(f"Title страницы: {title}")
         if h1:
             context_parts.append(f"Главный заголовок (H1): {h1}")
-        if first_paragraph:
-            context_parts.append(f"Текст на странице: {first_paragraph[:300]}")
+        if page_text:
+            context_parts.append(f"Текст страницы:\n{page_text}")
         
         context = "\n".join(context_parts)
-        logger.debug(f"  Контекст:\n{context}")
+        logger.debug(f"  Длина контекста: {len(context)} символов")
         
-        system_prompt = """Ты — эксперт по конкурентному анализу и UX/UI дизайну в нише внедрения ИИ в бизнес. Проанализируй скриншот сайта конкурента и верни структурированный JSON-ответ.
+        system_prompt = """Ты — эксперт по конкурентному анализу и UX/UI дизайну в нише внедрения ИИ в бизнес. Проанализируй скриншот и предоставленный текст сайта конкурента, затем верни структурированный JSON-ответ.
 
 Формат ответа (строго JSON):
 {

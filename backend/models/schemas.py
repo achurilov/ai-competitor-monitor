@@ -47,7 +47,7 @@ class ParsedContent(BaseModel):
     url: str
     title: Optional[str] = None
     h1: Optional[str] = None
-    first_paragraph: Optional[str] = None
+    page_text: Optional[str] = Field(None, description="Полный видимый текст страницы без HTML-разметки")
     analysis: Optional[CompetitorAnalysis] = None
     error: Optional[str] = None
 
