@@ -4,6 +4,7 @@
 import os
 import logging
 import sys
+from pydantic import Field
 from pydantic_settings import BaseSettings
 from dotenv import load_dotenv
 
@@ -59,6 +60,8 @@ class Settings(BaseSettings):
     # Парсер
     parser_timeout: int = 10
     parser_user_agent: str = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"
+    parser_urls: list[str] = Field(default_factory=lambda: [
+    ])
     
     class Config:
         env_file = ".env"
