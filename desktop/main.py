@@ -136,6 +136,7 @@ class ResultBlock(QFrame):
         
         for item in items:
             item_label = QLabel(f"{icon} {item}")
+            item_label.setTextFormat(Qt.TextFormat.PlainText)
             item_label.setWordWrap(True)
             item_label.setStyleSheet("color: #94a3b8; margin-left: 8px; line-height: 1.5;")
             layout.addWidget(item_label)
@@ -510,6 +511,14 @@ class MainWindow(QMainWindow):
                 block = ResultBlock("⭐ Уникальные предложения", analysis["unique_offers"])
                 self.results_layout.addWidget(block)
             
+            if analysis.get("case_results"):
+                block = ResultBlock("📋 Кейсы внедрения ИИ", analysis["case_results"])
+                self.results_layout.addWidget(block)
+
+            if analysis.get("implementation_model"):
+                block = ResultBlock("⚙️ Модель внедрения ИИ", analysis["implementation_model"])
+                self.results_layout.addWidget(block)
+
             # Рекомендации
             if analysis.get("recommendations"):
                 block = ResultBlock("💡 Рекомендации", analysis["recommendations"])

@@ -151,6 +151,14 @@ const ui = {
             ${this.renderResultBlock('Сильные стороны', analysis.strengths, 'strengths')}
             ${this.renderResultBlock('Слабые стороны', analysis.weaknesses, 'weaknesses')}
             ${this.renderResultBlock('Уникальные предложения', analysis.unique_offers, 'unique')}
+            ${this.renderResultBlock(
+                'Кейсы внедрения ИИ', analysis.case_results, 'strengths',
+                'В исходных материалах не найдено кейсов внедрения.'
+            )}
+            ${this.renderResultBlock(
+                'Модель внедрения ИИ', analysis.implementation_model, 'insights',
+                'В исходных материалах не найдено сведений о модели внедрения.'
+            )}
             ${this.renderResultBlock('Рекомендации', analysis.recommendations, 'recommendations')}
             ${analysis.summary ? `
                 <div class="result-block result-summary">
@@ -226,8 +234,9 @@ const ui = {
         `;
     },
     
-    renderResultBlock(title, items, type) {
-        if (!items || items.length === 0) return '';
+    renderResultBlock(title, items, type, emptyMessage = '') {
+        const hasItems = items?.length > 0;
+        if (!hasItems && !emptyMessage) return '';
         
         const icons = {
             strengths: '<path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/>',
@@ -245,9 +254,14 @@ const ui = {
                     </svg>
                     ${title}
                 </h3>
-                <ul>
-                    ${items.map(item => `<li>${item}</li>`).join('')}
-                </ul>
+                ${hasItems ? `
+                    <ul>
+                        ${items.map(item => {
+                            const text = item.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
+                            return `<li>${text}</li>`;
+                        }).join('')}
+                    </ul>
+                ` : `<p>${emptyMessage}</p>`}
             </div>
         `;
     },
