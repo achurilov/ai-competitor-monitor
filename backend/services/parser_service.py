@@ -111,10 +111,6 @@ class ParserService:
             except Exception as e:
                 logger.debug(f"  H1 не найден: {e}")
             
-            # Selenium возвращает видимый текст элементов без HTML-разметки.
-            page_text = driver.find_element(By.TAG_NAME, 'body').text.strip() or None
-            logger.info(f"  📌 Текст страницы: {len(page_text or '')} символов")
-            
             # Делаем скриншот
             logger.info("  📸 Создание скриншота...")
             screenshot_start = time.time()
@@ -122,7 +118,19 @@ class ParserService:
             screenshot_elapsed = time.time() - screenshot_start
             screenshot_size_kb = len(screenshot_bytes) / 1024
             logger.info(f"  ✓ Скриншот создан за {screenshot_elapsed:.2f} сек ({screenshot_size_kb:.1f} KB)")
-            
+
+            # innerText сохраняет текст блоков с opacity: 0 и переносы строк.
+            # Раскрываем details после скриншота, чтобы включить ответы FAQ.
+            page_text = driver.execute_script("""
+                for (const details of document.body.querySelectorAll('details:not([open])')) {
+                    // Связанные по имени блоки иначе закрывают друг друга.
+                    details.removeAttribute('name');
+                    details.open = true;
+                }
+                return document.body.innerText;
+            """).strip() or None
+            logger.info(f"  📌 Текст страницы: {len(page_text or '')} символов")
+
             total_elapsed = time.time() - total_start
             logger.info(f"  ✅ ПАРСИНГ ЗАВЕРШЁН за {total_elapsed:.2f} сек")
             logger.info("=" * 50)
