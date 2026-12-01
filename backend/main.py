@@ -219,13 +219,21 @@ async def analyze_image(file: UploadFile = File(...)):
 
 
 @app.post("/parse_demo", response_model=ParseDemoResponse)
-async def parse_demo(request: ParseDemoRequest):
-    """
-    Парсинг и анализ сайта конкурента через Chrome
-    """
+async def parse_demo(request: ParseDemoRequest) -> ParseDemoResponse:
+    """Парсинг и анализ сайта конкурента через Chrome"""
+    return await _parse_demo_url(request.url)
+
+
+@app.post("/parse_demo_all", response_model=list[ParseDemoResponse])
+async def parse_demo_all() -> list[ParseDemoResponse]:
+    """Парсинг и анализ всех сайтов из PARSER_URLS"""
+    return [await _parse_demo_url(url) for url in settings.parser_urls]
+
+
+async def _parse_demo_url(url: str) -> ParseDemoResponse:
     logger.info("=" * 50)
     logger.info("🌐 API: ПАРСИНГ САЙТА")
-    logger.info(f"  URL: {request.url}")
+    logger.info(f"  URL: {url}")
     
     try:
         total_start = time.time()
@@ -233,7 +241,7 @@ async def parse_demo(request: ParseDemoRequest):
         # Открываем страницу в Chrome и делаем скриншот
         logger.info("  🔍 Запуск парсинга...")
         parse_start = time.time()
-        title, h1, page_text, screenshot_bytes, error = await parser_service.parse_url(request.url)
+        title, h1, page_text, screenshot_bytes, error = await parser_service.parse_url(url)
         parse_elapsed = time.time() - parse_start
         logger.info(f"  ✓ Парсинг завершён за {parse_elapsed:.2f} сек")
         
@@ -259,7 +267,7 @@ async def parse_demo(request: ParseDemoRequest):
         if screenshot_base64:
             analysis = await openai_service.analyze_website_screenshot(
                 screenshot_base64=screenshot_base64,
-                url=request.url,
+                url=url,
                 title=title,
                 h1=h1,
                 page_text=page_text
@@ -276,7 +284,7 @@ async def parse_demo(request: ParseDemoRequest):
         logger.info(f"  ✓ AI анализ завершён за {ai_elapsed:.2f} сек")
         
         parsed_content = ParsedContent(
-            url=request.url,
+            url=url,
             title=title,
             h1=h1,
             page_text=page_text,
@@ -287,7 +295,7 @@ async def parse_demo(request: ParseDemoRequest):
         logger.info("  💾 Сохранение в историю...")
         history_service.add_entry(
             request_type="parse",
-            request_summary=f"URL: {request.url}",
+            request_summary=f"URL: {url}",
             response_summary=analysis.summary[:100] if analysis.summary else f"Title: {title or 'N/A'}"
         )
         
