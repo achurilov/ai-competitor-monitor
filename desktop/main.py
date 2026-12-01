@@ -587,6 +587,14 @@ class MainWindow(QMainWindow):
             if analysis.get("marketing_insights"):
                 block = ResultBlock("💡 Маркетинговые инсайты", analysis["marketing_insights"])
                 self.results_layout.addWidget(block)
+
+            if analysis.get("ai_use_cases"):
+                block = ResultBlock("⚙️ Сценарии применения ИИ", analysis["ai_use_cases"])
+                self.results_layout.addWidget(block)
+
+            if analysis.get("trust_signals"):
+                block = ResultBlock("✅ Сигналы доверия", analysis["trust_signals"])
+                self.results_layout.addWidget(block)
             
             # Рекомендации
             if analysis.get("recommendations"):

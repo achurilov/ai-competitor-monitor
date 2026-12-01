@@ -208,6 +208,8 @@ const ui = {
             </div>
             
             ${this.renderResultBlock('Маркетинговые инсайты', analysis.marketing_insights, 'insights')}
+            ${this.renderResultBlock('Сценарии применения ИИ', analysis.ai_use_cases, 'insights')}
+            ${this.renderResultBlock('Сигналы доверия', analysis.trust_signals, 'strengths')}
             ${this.renderResultBlock('Рекомендации', analysis.recommendations, 'recommendations')}
         `;
     },
